@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Download, Eye } from 'lucide-react';
 import { PROFILE, OUTCOME_TAGS } from '../data/portfolioData';
 import StarBorder from './StarBorder';
 
@@ -55,23 +55,44 @@ export default function ValueProp({ isDark = true }) {
             ))}
           </div>
 
-          <div className="pt-10 flex flex-wrap items-center gap-4">
-            <StarBorder
-              as="a"
-              href={PROFILE.resumeUrl}
-              download={PROFILE.resumeFilename}
-              radius={9999}
-              duration={4}
-              thickness={1}
-              theme={isDark ? 'dark' : 'light'}
-              color={isDark ? '#8481f8' : '#fedc00'}
-              backgroundColor="transparent"
-              borderColor="rgba(255,255,255,0.2)"
-              className="inline-flex items-center gap-3 px-6 py-3.5 bg-[#323232] text-white hover:bg-black hover:text-[#fedc00] dark:bg-white dark:text-black font-semibold text-sm dark:hover:bg-black dark:hover:text-white transition-colors"
-            >
-              <span>Download Resume PDF</span>
-              <ArrowRight className="w-4 h-4" />
-            </StarBorder>
+          <div className="pt-10 flex flex-wrap items-center gap-3 sm:gap-4">
+            <div className="inline-flex items-center gap-2.5">
+              <StarBorder
+                as="a"
+                href={PROFILE.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                radius={9999}
+                duration={4}
+                thickness={1}
+                theme={isDark ? 'dark' : 'light'}
+                color={isDark ? '#8481f8' : '#fedc00'}
+                backgroundColor="transparent"
+                borderColor="rgba(255,255,255,0.2)"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#323232] text-white hover:bg-black hover:text-[#fedc00] dark:bg-white dark:text-black font-semibold text-sm dark:hover:bg-black dark:hover:text-white transition-colors"
+              >
+                <Eye className="w-4 h-4" />
+                <span>View Resume PDF</span>
+              </StarBorder>
+
+              <StarBorder
+                as="a"
+                href={PROFILE.resumeUrl}
+                download={PROFILE.resumeFilename}
+                aria-label="Download Resume PDF"
+                title="Download Resume PDF"
+                radius={9999}
+                duration={4}
+                thickness={1}
+                theme={isDark ? 'dark' : 'light'}
+                color={isDark ? '#8481f8' : '#fedc00'}
+                backgroundColor="transparent"
+                borderColor="rgba(255,255,255,0.2)"
+                className="inline-flex items-center justify-center p-3.5 bg-[#323232] text-white hover:bg-black hover:text-[#fedc00] dark:bg-white dark:text-black dark:hover:bg-black dark:hover:text-white transition-colors"
+              >
+                <Download className="w-4 h-4" />
+              </StarBorder>
+            </div>
 
             <StarBorder
               as="a"
